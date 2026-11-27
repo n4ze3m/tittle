@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.egg-info/
+.venv/
+.DS_Store
+data/
+runs/
+weights/
+release/
+*.pt
+*.onnx
+.env
+web/public/assets/
+web/.wrangler/
+node_modules/

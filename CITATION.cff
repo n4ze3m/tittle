@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use tittle, please cite it as below."
+title: "tittle: a 2M-parameter model for punctuation, capitals and digits in speech transcripts"
+type: software
+authors:
+  - given-names: Muhammed
+    family-names: Nazeem
+    orcid: "https://orcid.org/0009-0002-9991-0217"
+year: 2026
+license: Apache-2.0
+url: "https://huggingface.co/n4ze3m/tittle"

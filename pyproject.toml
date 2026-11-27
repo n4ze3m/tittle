@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tittle"
+version = "0.1.0"
+description = "A 2M-parameter model that puts punctuation, capitals and digits back into speech transcripts"
+readme = "README.md"
+authors = [{ name = "Muhammed Nazeem" }]
+license = { text = "Apache-2.0" }
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3"]
+
+[project.optional-dependencies]
+torch = ["torch>=2.4,<3"]
+onnx = ["onnxruntime>=1.17,<2"]
+# Training only: the piece list is made with SentencePiece, and export checks the ONNX file.
+train = ["torch>=2.4,<3", "sentencepiece>=0.2,<1", "onnx>=1.16,<2", "onnxruntime>=1.17,<2"]
+
+[project.scripts]
+tittle = "tittle.infer:main"
+tittle-prepare = "tittle.prepare:main"
+tittle-encode = "tittle.encode:main"
+tittle-train = "tittle.train:main"
+tittle-evaluate = "tittle.evaluate:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

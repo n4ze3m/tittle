@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>tittle</title>
+<meta name="description" content="tittle is a 2M-parameter model that puts punctuation, capitals and digits back into lower-case text. This page runs it in your browser.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23171512'/%3E%3Cpath d='M16 14v11' stroke='%23f4efe6' stroke-width='3.4' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='7.6' r='2.6' fill='%23e0703f'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --paper: #f6f2ea; --ink: #1b1915; --muted: #6d665b; --line: #d9d2c4; --panel: #fffdf8;
+    --accent: #b4421f; --accent-ink: #fff; --ok: #2f6b3c; --mark: #f3dfd2;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    --sans: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --ui: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #151412; --ink: #ece6da; --muted: #9a9284; --line: #35312a; --panel: #1d1b18; --accent: #e0703f; --accent-ink: #151412; --ok: #7fbf8c; --mark: #3a261c; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font: 17px/1.55 var(--ui); }
+  main { max-width: 760px; margin: 0 auto; padding: 56px 20px 72px; }
+  header h1 { font: 600 44px/1.05 var(--sans); letter-spacing: -0.01em; margin: 0 0 14px; }
+  header h1 i { font-style: normal; color: var(--accent); }
+  header p { margin: 0; color: var(--muted); max-width: 58ch; }
+  header p strong { color: var(--ink); font-weight: 600; }
+  .panel { margin-top: 36px; background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .label { font-size: 12px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 0 0 6px 4px; }
+  textarea { width: 100%; min-height: 120px; resize: vertical; border: 0; outline: 0; background: transparent; color: inherit;
+             font: 18px/1.5 var(--mono); padding: 4px; }
+  .examples { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 2px; }
+  .examples button, #copy { font: 13px var(--ui); color: var(--muted); background: transparent; border: 1px solid var(--line);
+                     border-radius: 999px; padding: 5px 11px; cursor: pointer; }
+  .examples button:hover, #copy:hover { color: var(--ink); border-color: var(--muted); }
+  .written { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  #out { font: 21px/1.55 var(--sans); padding: 0 4px; min-height: 64px; overflow-wrap: anywhere; }
+  #out.empty { color: var(--muted); font-size: 17px; }
+  #out b { font-weight: inherit; color: var(--accent); }
+  #out b.num { background: var(--mark); border-radius: 5px; padding: 0 4px; cursor: help; }
+  .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; border-top: 1px solid var(--line); margin-top: 14px; padding-top: 14px; }
+  .switch { display: inline-flex; align-items: center; gap: 9px; font-size: 14px; color: var(--muted); cursor: pointer; }
+  .switch input { width: 17px; height: 17px; accent-color: var(--accent); }
+  #copy { margin-left: auto; }
+  textarea:focus-visible, .examples button:focus-visible, #copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .status { margin-top: 16px; font-size: 14px; color: var(--muted); min-height: 22px; }
+  .bar { height: 3px; background: var(--line); border-radius: 2px; margin-top: 8px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.15s; }
+  .bar[hidden] { display: none; }
+  dl { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 16px 0 0; }
+  dl div { border-top: 1px solid var(--line); padding-top: 8px; }
+  dt { font-size: 12px; color: var(--muted); }
+  dd { margin: 2px 0 0; font: 15px var(--mono); }
+  .facts { margin-top: 44px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; border-top: 1px solid var(--line); }
+  .facts div { padding: 16px 12px 16px 0; border-bottom: 1px solid var(--line); }
+  .facts b { display: block; font: 600 22px var(--sans); }
+  .facts span { font-size: 13px; color: var(--muted); }
+  footer { margin-top: 36px; font-size: 14px; color: var(--muted); }
+  footer a { color: var(--ink); text-underline-offset: 3px; margin-right: 16px; }
+  footer p { margin: 14px 0 0; max-width: 62ch; }
+  @media (max-width: 560px) {
+    header h1 { font-size: 34px; } main { padding-top: 36px; }
+    .facts { grid-template-columns: repeat(2, 1fr); }
+    #out { font-size: 19px; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>tittle<i>.</i></h1>
+    <p>A <strong>2M-parameter</strong> model that puts commas, full stops, question marks, capitals and digits back
+       into the lower-case words a speech recognizer gives you. This page runs it in your browser: nothing you
+       type leaves your device.</p>
+  </header>
+
+  <section class="panel">
+    <p class="label">Words</p>
+    <textarea id="text" spellcheck="false" aria-label="Lower-case words">okay so i have to say that i was born in nineteen eighty four and i still use an iphone every day is that strange</textarea>
+    <div class="examples" id="examples"></div>
+    <div class="written">
+      <p class="label">Written</p>
+      <div id="out" class="empty" aria-live="polite">Loading…</div>
+    </div>
+    <div class="controls">
+      <label class="switch"><input id="digits" type="checkbox" checked> Numbers as digits</label>
+      <button id="copy" hidden>Copy</button>
+    </div>
+  </section>
+
+  <div class="status" id="status" role="status">Loading…</div>
+  <div class="bar" id="bar"><i></i></div>
+
+  <dl>
+    <div><dt>Words</dt><dd id="m-words">–</dd></div>
+    <div><dt>Time</dt><dd id="m-time">–</dd></div>
+    <div><dt>Speed</dt><dd id="m-speed">–</dd></div>
+  </dl>
+
+  <section class="facts">
+    <div><b>2,039,691</b><span>parameters</span></div>
+    <div><b>8 MB</b><span>model file (ONNX, float32)</span></div>
+    <div><b>3 jobs</b><span>marks, capitals and digits in one pass</span></div>
+    <div><b>140M words</b><span>of video captions to learn from</span></div>
+    <div><b>$0.42</b><span>of GPU time to train</span></div>
+    <div><b>Apache-2.0</b><span>code and weights</span></div>
+  </section>
+
+  <footer>
+    <a href="https://github.com/n4ze3m/tittle">Code</a>
+    <a href="https://huggingface.co/n4ze3m/tittle">Weights</a>
+    <p>Marks, capitals and digits that you type are taken out first, so you can paste any text and see what
+       comes back. What the model added is in colour; hover a number to see the words behind it. English only.
+       Commas are its weakest mark, and money, decimals and most single small numbers stay as words.</p>
+  </footer>
+</main>
+
+<script>
+const EXAMPLES = [
+  ["Dictation", "okay so i have to say that i was born in nineteen eighty four and i still use an iphone every day is that strange"],
+  ["Numbers", "we shipped it in twenty twenty six and it cost ten dollars a month there were one hundred and fifty people in the room and one of them left early"],
+  ["Questions", "what time is the meeting in new york tomorrow can you send me the link i think i lost it"],
+  ["Names", "i work at google in san francisco and i met doctor smith from nasa on monday she flew in from london"],
+  ["Story", "she had never seen the sea before and for a long while she stood at the edge of the water without saying a word then she laughed took off her shoes and ran"],
+];
+const $ = (id) => document.getElementById(id);
+const worker = new Worker("worker.js", { type: "module" });
+let ready = false, request = 0, timer = null, written = "";
+
+function setStatus(text, progress) {
+  $("status").textContent = text;
+  $("bar").hidden = progress == null;
+  if (progress != null) $("bar").firstElementChild.style.width = Math.round(progress * 100) + "%";
+}
+
+function ask() {
+  if (!ready) return;
+  request += 1;
+  worker.postMessage({ type: "write", id: request, text: $("text").value, digits: $("digits").checked });
+}
+function soon() { clearTimeout(timer); timer = setTimeout(ask, 120); }
+
+for (const [label, text] of EXAMPLES) {
+  const button = document.createElement("button");
+  button.textContent = label;
+  button.onclick = () => { $("text").value = text; $("text").focus(); ask(); };
+  $("examples").append(button);
+}
+$("text").oninput = soon;
+$("digits").onchange = ask;
+
+// What the model added is wrapped in <b>: capitals, the mark after a word, and numbers in digits.
+function show(words, entries) {
+  const out = $("out");
+  out.textContent = "";
+  let first = true;
+  const add = (text, bold, title) => {
+    if (!text) return;
+    if (!bold) { out.append(text); return; }
+    const b = document.createElement("b");
+    b.textContent = text;
+    if (title) { b.className = "num"; b.title = title; }
+    out.append(b);
+  };
+  for (let i = 0; i < entries.length; i++) {
+    const entry = entries[i];
+    if (!entry) continue;
+    if (!first) out.append(" ");
+    first = false;
+    const mark = /[,.?]$/.test(entry) ? entry.slice(-1) : "";
+    const body = mark ? entry.slice(0, -1) : entry;
+    const word = words[i];
+    if (/^\d/.test(body)) {
+      let j = i + 1;
+      while (j < entries.length && entries[j] === "") j++;
+      add(body, true, words.slice(i, j).join(" "));
+    } else if (body.length !== word.length) add(body, body !== word);
+    else {
+      let k = 0;
+      while (k < body.length) {
+        const changed = body[k] !== word[k];
+        let end = k + 1;
+        while (end < body.length && (body[end] !== word[end]) === changed) end++;
+        add(body.slice(k, end), changed);
+        k = end;
+      }
+    }
+    add(mark, true);
+  }
+  written = entries.filter(Boolean).join(" ");
+  out.classList.toggle("empty", !written);
+  if (!written) out.textContent = "Type some words above.";
+  $("copy").hidden = !written;
+}
+
+worker.onmessage = ({ data }) => {
+  if (data.type === "status") setStatus(data.text, data.progress);
+  else if (data.type === "ready") { ready = true; setStatus("Ready. It writes as you type."); ask(); }
+  else if (data.type === "written" && data.id === request) {
+    show(data.words, data.entries);
+    const n = data.words.length;
+    $("m-words").textContent = n ? String(n) : "–";
+    $("m-time").textContent = n ? data.ms.toFixed(data.ms < 10 ? 1 : 0) + " ms" : "–";
+    $("m-speed").textContent = n >= 20 ? Math.round(n / (data.ms / 1000)).toLocaleString("en-US") + " words/s" : "–";
+  } else if (data.type === "error") setStatus("Something went wrong: " + data.message);
+};
+worker.onerror = (event) => setStatus("Could not start: " + (event.message || "the worker failed to load"));
+
+$("copy").onclick = async () => {
+  try { await navigator.clipboard.writeText(written); $("copy").textContent = "Copied"; }
+  catch (error) { $("copy").textContent = "Could not copy"; }
+  setTimeout(() => { $("copy").textContent = "Copy"; }, 1200);
+};
+
+setStatus("Loading the model…");
+worker.postMessage({ type: "load" });
+</script>
+</body>
+</html>
